@@ -1,0 +1,733 @@
+{
+  "global_protocol": {
+    "id": "fact_first_v2",
+    "lines": [
+      "Facts before inference.",
+      "Only cite verified claim_ids from the active fact packet.",
+      "Draft is the default fallback when minimum template data is missing.",
+      "Blocked is reserved for invalid sources, infrastructure failures, or seat execution failures.",
+      "Only formal reports may include final score, final rating, target price, or trading advice."
+    ]
+  },
+  "asset_class_bases": {
+    "equity": {
+      "id": "equity",
+      "display_name": "个股基础模板",
+      "context_lines": [
+        "Render Verified Facts before any narrative inference.",
+        "Always include Missing Critical Data in draft mode.",
+        "All 12 seats stay active; personality follows the seat prompt, sector rules follow the active template."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "market_cap"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "policy_signal",
+        "technical_trend",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "equity_balanced"
+    },
+    "index_etf": {
+      "id": "index_etf",
+      "display_name": "指数/ETF基础模板",
+      "context_lines": [
+        "Benchmark structure and allocation facts outrank single-company style analysis.",
+        "Bogle, institutional, macro, and policy seats receive higher weight in formal scoring."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "index_tracking_error",
+        "fund_size"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "dividend_yield",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "allocation_advice"
+      ],
+      "seat_weight_profile": "index_passive"
+    },
+    "futures_commodity": {
+      "id": "futures_commodity",
+      "display_name": "期货/商品基础模板",
+      "context_lines": [
+        "Inventory, basis, curve shape, and policy supply-demand signals outrank company-style valuation.",
+        "Marks, technical, policy, and institutional seats receive higher weight in formal scoring."
+      ],
+      "required_claim_groups": [
+        "spot_price",
+        "futures_curve",
+        "inventory_level"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "policy_signal",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "trading_advice"
+      ],
+      "seat_weight_profile": "futures_macro"
+    }
+  },
+  "sector_overrides": {
+    "generic_index_etf": {
+      "asset_class": "index_etf",
+      "display_name": "通用指数/ETF模板",
+      "keywords": [
+        "etf",
+        "指数"
+      ],
+      "context_lines": [
+        "Use the generic index/ETF template when no narrower structure override is available."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "index_tracking_error",
+        "fund_size"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "valuation_dividend_yield",
+        "policy_signal",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "allocation_advice"
+      ],
+      "seat_weight_profile": "index_passive"
+    },
+    "generic_futures_commodity": {
+      "asset_class": "futures_commodity",
+      "display_name": "通用期货/商品模板",
+      "keywords": [
+        "期货",
+        "商品",
+        "主连",
+        "futures",
+        "commodity"
+      ],
+      "context_lines": [
+        "Use the generic futures/commodity template when no narrower contract-specific override is available."
+      ],
+      "required_claim_groups": [
+        "spot_price",
+        "futures_curve",
+        "inventory_level"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "policy_signal",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "trading_advice"
+      ],
+      "seat_weight_profile": "futures_macro"
+    },
+    "generic_equity": {
+      "asset_class": "equity",
+      "display_name": "通用个股模板",
+      "keywords": [],
+      "context_lines": [
+        "Use the generic equity template when no stronger sector match is available."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "market_cap",
+        "profitability_roe",
+        "income_revenue",
+        "income_net_profit"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "cash_flow_core",
+        "policy_signal",
+        "sentiment_heat",
+        "technical_trend"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "equity_balanced"
+    },
+    "bank": {
+      "asset_class": "equity",
+      "display_name": "银行模板",
+      "keywords": [
+        "银行",
+        "bank"
+      ],
+      "context_lines": [
+        "For banks, asset quality, capital, and net interest margin outrank sentiment and chart commentary.",
+        "Missing ROE, NPL, provision coverage, NIM, or capital adequacy blocks formal publication."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "valuation_pb",
+        "valuation_dividend_yield",
+        "valuation_ah_premium",
+        "profitability_roe",
+        "profitability_roa",
+        "income_revenue",
+        "income_net_profit",
+        "asset_quality_npl",
+        "asset_quality_provision_coverage",
+        "asset_quality_npl_formation",
+        "operations_nim",
+        "operations_cost_income",
+        "capital_cet1",
+        "capital_adequacy",
+        "risk_real_estate_exposure",
+        "risk_local_gov_exposure",
+        "regulation_update"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "policy_signal",
+        "technical_trend",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "position_advice",
+        "technical_levels"
+      ],
+      "seat_weight_profile": "bank_defensive"
+    },
+    "insurance": {
+      "asset_class": "equity",
+      "display_name": "保险模板",
+      "keywords": [
+        "保险",
+        "life"
+      ],
+      "context_lines": [
+        "For insurers, solvency, new business value, and investment yield are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "valuation_pb",
+        "insurance_nbv",
+        "insurance_nbv_margin",
+        "insurance_investment_yield",
+        "insurance_solvency"
+      ],
+      "quality_claim_groups": [],
+      "optional_claim_groups": [
+        "policy_signal"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "financial_quality"
+    },
+    "broker_exchange": {
+      "asset_class": "equity",
+      "display_name": "券商/交易所模板",
+      "keywords": [
+        "证券",
+        "券商",
+        "交易所"
+      ],
+      "context_lines": [
+        "For brokers and exchanges, capital, trading activity, and fee mix are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "profitability_roe",
+        "broker_margin_balance",
+        "broker_ib_mix",
+        "capital_adequacy"
+      ],
+      "optional_claim_groups": [
+        "policy_signal"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "financial_quality"
+    },
+    "consumer_staples": {
+      "asset_class": "equity",
+      "display_name": "消费模板",
+      "keywords": [
+        "食品",
+        "饮料",
+        "白酒",
+        "乳业",
+        "消费"
+      ],
+      "context_lines": [
+        "For consumer names, channel quality, margin, and cash conversion outrank short-term chart noise."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "profitability_roe",
+        "income_revenue",
+        "income_net_profit",
+        "margin_gross",
+        "cash_flow_core"
+      ],
+      "optional_claim_groups": [
+        "channel_inventory",
+        "policy_signal",
+        "sentiment_heat"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "consumer_quality"
+    },
+    "manufacturing_industrial": {
+      "asset_class": "equity",
+      "display_name": "制造模板",
+      "keywords": [
+        "制造",
+        "工业",
+        "装备",
+        "机械"
+      ],
+      "context_lines": [
+        "For manufacturers, order book, utilization, and cash conversion are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "income_revenue",
+        "income_net_profit",
+        "capacity_utilization",
+        "order_backlog",
+        "cash_flow_core"
+      ],
+      "optional_claim_groups": [
+        "capex_core",
+        "policy_signal"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "equity_balanced"
+    },
+    "internet_platform": {
+      "asset_class": "equity",
+      "display_name": "互联网平台模板",
+      "keywords": [
+        "互联网",
+        "平台",
+        "软件",
+        "云",
+        "saas"
+      ],
+      "context_lines": [
+        "For platform names, segment economics, user data, and regulation outrank legacy value heuristics."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "income_revenue",
+        "income_net_profit"
+      ],
+      "quality_claim_groups": [
+        "user_growth",
+        "arpu",
+        "regulation_update"
+      ],
+      "optional_claim_groups": [
+        "cash_flow_core",
+        "policy_signal"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "growth_platform"
+    },
+    "semiconductor": {
+      "asset_class": "equity",
+      "display_name": "半导体模板",
+      "keywords": [
+        "半导体",
+        "芯片"
+      ],
+      "context_lines": [
+        "For semiconductors, cycle, utilization, R&D, and product mix are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "income_revenue",
+        "income_net_profit",
+        "rd_ratio",
+        "capacity_utilization",
+        "cycle_signal"
+      ],
+      "optional_claim_groups": [
+        "policy_signal",
+        "order_backlog"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "growth_platform"
+    },
+    "new_energy": {
+      "asset_class": "equity",
+      "display_name": "新能源模板",
+      "keywords": [
+        "新能源",
+        "光伏",
+        "锂电",
+        "储能"
+      ],
+      "context_lines": [
+        "For new energy, price cycle, capacity, and subsidy/policy shifts are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "income_revenue",
+        "income_net_profit",
+        "capacity_utilization",
+        "cycle_signal",
+        "policy_signal"
+      ],
+      "optional_claim_groups": [
+        "order_backlog",
+        "cash_flow_core"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "growth_platform"
+    },
+    "healthcare_biotech": {
+      "asset_class": "equity",
+      "display_name": "医药模板",
+      "keywords": [
+        "医药",
+        "制药",
+        "生物"
+      ],
+      "context_lines": [
+        "For healthcare, pipeline quality, margin, and regulation are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "income_revenue",
+        "income_net_profit",
+        "rd_ratio",
+        "regulation_update"
+      ],
+      "optional_claim_groups": [
+        "pipeline_progress",
+        "cash_flow_core"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "growth_platform"
+    },
+    "real_estate": {
+      "asset_class": "equity",
+      "display_name": "地产模板",
+      "keywords": [
+        "地产",
+        "房地产"
+      ],
+      "context_lines": [
+        "For real estate, leverage, presales, inventory, and policy support are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pb",
+        "income_revenue",
+        "income_net_profit",
+        "leverage_ratio",
+        "inventory_level",
+        "policy_signal"
+      ],
+      "optional_claim_groups": [
+        "cash_flow_core"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "equity_balanced"
+    },
+    "telecom_utility": {
+      "asset_class": "equity",
+      "display_name": "运营商/公用事业模板",
+      "keywords": [
+        "运营商",
+        "通信",
+        "电力",
+        "燃气",
+        "公用"
+      ],
+      "context_lines": [
+        "For utilities and telecom, dividend stability, regulation, and capex discipline are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "valuation_dividend_yield",
+        "income_revenue",
+        "income_net_profit",
+        "capex_core",
+        "policy_signal"
+      ],
+      "optional_claim_groups": [
+        "cash_flow_core"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "dividend_defensive"
+    },
+    "energy_materials": {
+      "asset_class": "equity",
+      "display_name": "能源/材料模板",
+      "keywords": [
+        "煤炭",
+        "石油",
+        "化工",
+        "钢铁",
+        "有色"
+      ],
+      "context_lines": [
+        "For energy and materials, cycle, inventory, and policy supply shifts are mandatory formal inputs."
+      ],
+      "required_claim_groups": [
+        "valuation_pe",
+        "income_revenue",
+        "income_net_profit",
+        "cycle_signal",
+        "inventory_level",
+        "policy_signal"
+      ],
+      "optional_claim_groups": [
+        "cash_flow_core"
+      ],
+      "blocked_if_missing": [],
+      "formal_only_sections": [
+        "final_score",
+        "final_rating",
+        "action_plan"
+      ],
+      "seat_weight_profile": "equity_balanced"
+    }
+  },
+  "seat_weight_profiles": {
+    "equity_balanced": {
+      "buffett": 1.05,
+      "munger": 1.0,
+      "klarman": 1.0,
+      "duan": 1.0,
+      "fisher": 1.0,
+      "lynch": 1.0,
+      "marks": 1.0,
+      "bogle": 0.9,
+      "retail": 0.75,
+      "institutional": 1.1,
+      "technical": 0.75,
+      "policy": 1.0
+    },
+    "bank_defensive": {
+      "buffett": 1.1,
+      "munger": 1.0,
+      "klarman": 1.15,
+      "duan": 0.95,
+      "fisher": 0.7,
+      "lynch": 0.7,
+      "marks": 1.05,
+      "bogle": 1.0,
+      "retail": 0.45,
+      "institutional": 1.2,
+      "technical": 0.45,
+      "policy": 1.2
+    },
+    "financial_quality": {
+      "buffett": 1.0,
+      "munger": 1.0,
+      "klarman": 1.1,
+      "duan": 0.95,
+      "fisher": 0.8,
+      "lynch": 0.75,
+      "marks": 1.05,
+      "bogle": 0.95,
+      "retail": 0.55,
+      "institutional": 1.15,
+      "technical": 0.55,
+      "policy": 1.1
+    },
+    "consumer_quality": {
+      "buffett": 1.15,
+      "munger": 1.05,
+      "klarman": 1.0,
+      "duan": 1.1,
+      "fisher": 1.0,
+      "lynch": 1.0,
+      "marks": 0.9,
+      "bogle": 0.85,
+      "retail": 0.7,
+      "institutional": 1.0,
+      "technical": 0.65,
+      "policy": 0.85
+    },
+    "growth_platform": {
+      "buffett": 0.9,
+      "munger": 1.0,
+      "klarman": 0.85,
+      "duan": 0.95,
+      "fisher": 1.15,
+      "lynch": 1.15,
+      "marks": 1.0,
+      "bogle": 0.75,
+      "retail": 0.8,
+      "institutional": 1.1,
+      "technical": 0.75,
+      "policy": 1.0
+    },
+    "index_passive": {
+      "buffett": 0.7,
+      "munger": 0.7,
+      "klarman": 0.75,
+      "duan": 0.7,
+      "fisher": 0.6,
+      "lynch": 0.6,
+      "marks": 1.0,
+      "bogle": 1.3,
+      "retail": 0.55,
+      "institutional": 1.2,
+      "technical": 0.65,
+      "policy": 1.0
+    },
+    "futures_macro": {
+      "buffett": 0.6,
+      "munger": 0.75,
+      "klarman": 0.9,
+      "duan": 0.65,
+      "fisher": 0.55,
+      "lynch": 0.55,
+      "marks": 1.25,
+      "bogle": 0.6,
+      "retail": 0.75,
+      "institutional": 1.1,
+      "technical": 1.2,
+      "policy": 1.15
+    },
+    "dividend_defensive": {
+      "buffett": 1.0,
+      "munger": 0.95,
+      "klarman": 1.0,
+      "duan": 0.95,
+      "fisher": 0.7,
+      "lynch": 0.7,
+      "marks": 1.0,
+      "bogle": 1.15,
+      "retail": 0.5,
+      "institutional": 1.05,
+      "technical": 0.55,
+      "policy": 1.05
+    }
+  },
+  "claim_group_labels": {
+    "valuation_pe": "PE",
+    "valuation_pb": "PB",
+    "valuation_dividend_yield": "股息率",
+    "valuation_ah_premium": "A/H 折溢价",
+    "market_cap": "市值",
+    "profitability_roe": "ROE",
+    "profitability_roa": "ROA",
+    "income_revenue": "营收",
+    "income_net_profit": "归母净利润",
+    "asset_quality_npl": "不良贷款率",
+    "asset_quality_provision_coverage": "拨备覆盖率",
+    "asset_quality_npl_formation": "不良生成率",
+    "operations_nim": "净息差",
+    "operations_cost_income": "成本收入比",
+    "capital_cet1": "核心一级资本充足率",
+    "capital_adequacy": "资本充足率",
+    "risk_real_estate_exposure": "地产敞口",
+    "risk_local_gov_exposure": "地方债/城投敞口",
+    "regulation_update": "最新监管政策变化",
+    "policy_signal": "政策信号",
+    "technical_trend": "趋势状态",
+    "sentiment_heat": "市场情绪",
+    "cash_flow_core": "核心现金流",
+    "margin_gross": "毛利率",
+    "channel_inventory": "渠道/库存",
+    "capacity_utilization": "产能利用率",
+    "order_backlog": "订单/排产",
+    "capex_core": "资本开支",
+    "user_growth": "用户增长数据",
+    "arpu": "ARPU（每用户平均收入）",
+    "rd_ratio": "研发占比",
+    "pipeline_progress": "产品/管线进展",
+    "leverage_ratio": "杠杆水平",
+    "inventory_level": "库存水平",
+    "cycle_signal": "周期信号",
+    "fund_size": "基金规模",
+    "index_tracking_error": "跟踪误差",
+    "spot_price": "现货价格",
+    "futures_curve": "期货曲线",
+    "insurance_nbv": "新业务价值",
+    "insurance_nbv_margin": "新业务价值率",
+    "insurance_investment_yield": "投资收益率",
+    "insurance_solvency": "偿付能力",
+    "broker_margin_balance": "两融余额",
+    "broker_ib_mix": "投行/资本中介结构"
+  }
+}

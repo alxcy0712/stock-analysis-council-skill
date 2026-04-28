@@ -1,0 +1,69 @@
+{
+  "core": ["buffett", "munger", "klarman", "duan"],
+  "growth": ["fisher", "lynch"],
+  "macro": ["marks", "bogle"],
+  "market": ["retail", "institutional", "technical", "policy"],
+  
+  "descriptions": {
+    "buffett": {
+      "name": "Warren Buffett",
+      "title": "The Oracle of Omaha",
+      "philosophy": "Value investing, moats, margin of safety"
+    },
+    "munger": {
+      "name": "Charlie Munger", 
+      "title": "The Abominable No-Man",
+      "philosophy": "Multi-disciplinary thinking, inversion"
+    },
+    "klarman": {
+      "name": "Seth Klarman",
+      "title": "The Risk-Averse Value Investor",
+      "philosophy": "Margin of safety, risk management"
+    },
+    "duan": {
+      "name": "段永平 (Duan Yongping)",
+      "title": "The Chinese Value Investor",
+      "philosophy": "Right business, right people, right price"
+    },
+    "fisher": {
+      "name": "Philip Fisher",
+      "title": "The Father of Growth Investing",
+      "philosophy": "Scuttlebutt, management quality, long-term growth"
+    },
+    "lynch": {
+      "name": "Peter Lynch",
+      "title": "The Legendary Fidelity Manager",
+      "philosophy": "Invest in what you know, ten-baggers"
+    },
+    "marks": {
+      "name": "Howard Marks",
+      "title": "The Cycle Master",
+      "philosophy": "Second-level thinking, cycle positioning"
+    },
+    "bogle": {
+      "name": "John Bogle",
+      "title": "The Index Fund Pioneer",
+      "philosophy": "Low costs, index investing, long-term holding"
+    },
+    "retail": {
+      "name": "散户情绪 (Retail Sentiment)",
+      "title": "The Crowd Psychology",
+      "philosophy": "Fear and greed indicators"
+    },
+    "institutional": {
+      "name": "机构分析师 (Institutional Analyst)",
+      "title": "The Professional Research",
+      "philosophy": "Consensus ratings, target prices"
+    },
+    "technical": {
+      "name": "技术派 (Technical Analyst)",
+      "title": "The Chart Reader",
+      "philosophy": "Trend following, support/resistance"
+    },
+    "policy": {
+      "name": "国家队视角 (Policy Watcher)",
+      "title": "The Policy Signal",
+      "philosophy": "Central Huijin, pension funds, policy direction"
+    }
+  }
+}

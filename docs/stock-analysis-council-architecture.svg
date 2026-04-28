@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260" role="img" aria-labelledby="title desc">
+  <title id="title">Stock Analysis Council skill architecture</title>
+  <desc id="desc">A fact-first stock research workflow from host entrypoints through structured collection, fact packet freezing, active template routing, fixed 12-seat council validation, native release gate, and Feishu or local report rendering.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 34px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .subtitle { font: 500 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .lane-title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #0f172a; }
+      .box-title { font: 700 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+      .box-text { font: 500 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #334155; }
+      .small { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #475569; }
+      .code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1e293b; }
+      .lane { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .host { fill: #eff6ff; stroke: #60a5fa; stroke-width: 1.5; }
+      .collect { fill: #ecfdf5; stroke: #34d399; stroke-width: 1.5; }
+      .packet { fill: #fefce8; stroke: #f59e0b; stroke-width: 1.8; }
+      .template { fill: #fff7ed; stroke: #fb923c; stroke-width: 1.5; }
+      .council { fill: #f5f3ff; stroke: #8b5cf6; stroke-width: 1.5; }
+      .gate { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.7; }
+      .output { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
+      .side { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 6 5; }
+      .arrow { fill: none; stroke: #334155; stroke-width: 2.2; marker-end: url(#arrow); }
+      .arrow-blue { fill: none; stroke: #2563eb; stroke-width: 2.2; marker-end: url(#arrow-blue); }
+      .arrow-soft { fill: none; stroke: #64748b; stroke-width: 1.6; marker-end: url(#arrow); stroke-dasharray: 6 5; }
+      .boundary { fill: none; stroke: #dc2626; stroke-width: 2.3; stroke-dasharray: 10 7; }
+      .label { font: 700 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #b91c1c; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1800" height="1260"/>
+  <text class="title" x="72" y="64">Stock Analysis Council Skill 架构图</text>
+  <text class="subtitle" x="72" y="96">事实优先：先采集和冻结事实包，再编译活动模板，最后把同一事实包发给固定 12 席并通过原生门禁发布。</text>
+
+  <!-- Lanes -->
+  <rect class="lane" x="56" y="125" width="1688" height="130" rx="14"/>
+  <text class="lane-title" x="80" y="155">入口与宿主</text>
+
+  <rect class="lane" x="56" y="285" width="1688" height="230" rx="14"/>
+  <text class="lane-title" x="80" y="315">Stage 1：采集、归一、核验、冻结事实包</text>
+
+  <rect class="lane" x="56" y="545" width="1688" height="190" rx="14"/>
+  <text class="lane-title" x="80" y="575">Stage 2：资产分类与活动模板编译</text>
+
+  <rect class="lane" x="56" y="765" width="1688" height="210" rx="14"/>
+  <text class="lane-title" x="80" y="795">Stage 3：固定 12 席委员会与输出校验</text>
+
+  <rect class="lane" x="56" y="1005" width="1688" height="180" rx="14"/>
+  <text class="lane-title" x="80" y="1035">合成、发布门禁与报告输出</text>
+
+  <!-- Host row -->
+  <rect class="host" x="92" y="172" width="300" height="58" rx="10"/>
+  <text class="box-title" x="112" y="196">宿主入口</text>
+  <text class="box-text" x="112" y="218">OpenClaw / Feishu / Local Shell / Python API</text>
+
+  <rect class="host" x="452" y="162" width="330" height="78" rx="10"/>
+  <text class="box-title" x="472" y="187">本地执行入口</text>
+  <text class="code" x="472" y="210">scripts/run_council.py</text>
+  <text class="small" x="472" y="229">解析 target、平台、输出格式、超时、进度流</text>
+
+  <rect class="host" x="842" y="162" width="330" height="78" rx="10"/>
+  <text class="box-title" x="862" y="187">核心编排器</text>
+  <text class="code" x="862" y="210">CouncilOrchestrator.analyze()</text>
+  <text class="small" x="862" y="229">统一调度采集、模板、席位、门禁、渲染</text>
+
+  <rect class="side" x="1232" y="162" width="430" height="78" rx="10"/>
+  <text class="box-title" x="1252" y="187">可插拔宿主能力</text>
+  <text class="box-text" x="1252" y="210">data_collector / evidence_providers / subagent_runner</text>
+  <text class="box-text" x="1252" y="229">harness_synthesizer / feishu_publisher / progress_callback</text>
+
+  <path class="arrow" d="M392 201 H452"/>
+  <path class="arrow" d="M782 201 H842"/>
+  <path class="arrow-soft" d="M1232 201 H1172"/>
+
+  <!-- Collection row -->
+  <rect class="collect" x="92" y="342" width="255" height="118" rx="10"/>
+  <text class="box-title" x="112" y="367">目标解析</text>
+  <text class="box-text" x="112" y="392">代码、简称、公司名</text>
+  <text class="box-text" x="112" y="414">A 股 / 港股 / ETF / 指数 / 商品</text>
+  <text class="code" x="112" y="438">resolve_target()</text>
+
+  <rect class="collect" x="392" y="342" width="280" height="118" rx="10"/>
+  <text class="box-title" x="412" y="367">结构化采集优先</text>
+  <text class="code" x="412" y="392">scripts/akshare_collector.py</text>
+  <text class="box-text" x="412" y="414">CNInfo 名单与公告、东方财富等公开端点</text>
+  <text class="small" x="412" y="438">结构化端点耗尽后接入补充证据源</text>
+
+  <rect class="collect" x="717" y="342" width="260" height="118" rx="10"/>
+  <text class="box-title" x="737" y="367">证据合并</text>
+  <text class="box-text" x="737" y="392">外部 payload / replay packet / override</text>
+  <text class="box-text" x="737" y="414">去重、诊断汇总、基础元数据合并</text>
+  <text class="code" x="737" y="438">provider payloads -> FactPacket</text>
+
+  <rect class="collect" x="1022" y="342" width="300" height="118" rx="10"/>
+  <text class="box-title" x="1042" y="367">归一与核验</text>
+  <text class="box-text" x="1042" y="392">EvidenceLedgerEntry -> FactRecord</text>
+  <text class="box-text" x="1042" y="414">按 claim_group 执行 required_status</text>
+  <text class="small" x="1042" y="438">空 URL、占位 URL、缺 retrieval time 会阻断发布</text>
+
+  <rect class="packet" x="1372" y="329" width="310" height="144" rx="12"/>
+  <text class="box-title" x="1392" y="356">冻结事实包</text>
+  <text class="code" x="1392" y="381">FactPacket(frozen=True)</text>
+  <text class="box-text" x="1392" y="405">verified_facts / evidence_ledger</text>
+  <text class="box-text" x="1392" y="427">verification_summary / unresolved_items</text>
+  <text class="small" x="1392" y="451">所有后续席位共享同一个 packet_id</text>
+
+  <path class="arrow" d="M347 401 H392"/>
+  <path class="arrow" d="M672 401 H717"/>
+  <path class="arrow" d="M977 401 H1022"/>
+  <path class="arrow" d="M1322 401 H1372"/>
+
+  <rect class="boundary" x="1353" y="312" width="348" height="178" rx="14"/>
+  <text class="label" x="1370" y="312">硬边界：事实冻结后，席位只读 claim_id</text>
+
+  <!-- Template row -->
+  <rect class="template" x="92" y="594" width="280" height="104" rx="10"/>
+  <text class="box-title" x="112" y="626">资产与行业分类</text>
+  <text class="box-text" x="112" y="651">asset_class：equity / index_etf</text>
+  <text class="box-text" x="112" y="673">futures_commodity</text>
+  <text class="box-text" x="112" y="695">sector_override：银行、半导体、医药等</text>
+
+  <rect class="template" x="432" y="594" width="290" height="104" rx="10"/>
+  <text class="box-title" x="452" y="626">模板注册表</text>
+  <text class="code" x="452" y="651">config/templates.json</text>
+  <text class="box-text" x="452" y="673">required / quality / optional</text>
+  <text class="box-text" x="452" y="695">blocked_if_missing / formal_only</text>
+
+  <rect class="template" x="782" y="588" width="330" height="116" rx="10"/>
+  <text class="box-title" x="802" y="614">活动模板编译</text>
+  <text class="box-text" x="802" y="639">global_protocol</text>
+  <text class="box-text" x="802" y="661">asset_class_base</text>
+  <text class="box-text" x="802" y="683">sector_override + seat_weight_profile</text>
+
+  <rect class="template" x="1172" y="588" width="260" height="116" rx="10"/>
+  <text class="box-title" x="1192" y="614">模板评估</text>
+  <text class="box-text" x="1192" y="639">formal_ready</text>
+  <text class="box-text" x="1192" y="661">missing_required_claim_groups</text>
+  <text class="box-text" x="1192" y="683">draft_reasons / blocked_reasons</text>
+
+  <rect class="side" x="1492" y="588" width="190" height="116" rx="10"/>
+  <text class="box-title" x="1512" y="614">提示词装配</text>
+  <text class="box-text" x="1512" y="639">persona prompt</text>
+  <text class="box-text" x="1512" y="661">shared seat contract</text>
+  <text class="code" x="1512" y="683">assets/prompts/</text>
+
+  <path class="arrow" d="M372 646 H432"/>
+  <path class="arrow" d="M722 646 H782"/>
+  <path class="arrow" d="M1112 646 H1172"/>
+  <path class="arrow-soft" d="M1492 646 H1432"/>
+  <path class="arrow-blue" d="M1527 473 C1527 530 1302 530 1302 588"/>
+  <path class="arrow-blue" d="M1007 240 C1007 428 947 428 947 588"/>
+
+  <!-- Council row -->
+  <rect class="council" x="92" y="820" width="405" height="112" rx="10"/>
+  <text class="box-title" x="112" y="846">固定 12 席 fanout</text>
+  <text class="box-text" x="112" y="871">core：buffett / munger / klarman / duan</text>
+  <text class="box-text" x="112" y="893">growth：fisher / lynch；macro：marks / bogle</text>
+  <text class="box-text" x="112" y="915">market：retail / institutional / technical / policy</text>
+
+  <rect class="council" x="557" y="820" width="310" height="112" rx="10"/>
+  <text class="box-title" x="577" y="846">席位运行方式</text>
+  <text class="box-text" x="577" y="871">默认 native deterministic fallback</text>
+  <text class="box-text" x="577" y="893">外部模型接入时传入 seat_task</text>
+  <text class="small" x="577" y="915">席位执行阶段关闭搜索、浏览器和网络工具</text>
+
+  <rect class="council" x="927" y="820" width="330" height="112" rx="10"/>
+  <text class="box-title" x="947" y="846">席位输出契约</text>
+  <text class="box-text" x="947" y="871">seat_json + seat_narrative</text>
+  <text class="box-text" x="947" y="893">verified_claim_ids 只能来自 frozen packet</text>
+  <text class="small" x="947" y="915">叙述只使用已验证数字，formal/draft 长度受限</text>
+
+  <rect class="council" x="1317" y="820" width="365" height="112" rx="10"/>
+  <text class="box-title" x="1337" y="846">输出校验</text>
+  <text class="box-text" x="1337" y="871">schema、claim_id、数字引用、字段完整性</text>
+  <text class="box-text" x="1337" y="893">12/12 validated opinions 是 formal 前提</text>
+  <text class="code" x="1337" y="915">validate_seat_output()</text>
+
+  <path class="arrow" d="M497 876 H557"/>
+  <path class="arrow" d="M867 876 H927"/>
+  <path class="arrow" d="M1257 876 H1317"/>
+  <path class="arrow-blue" d="M1302 704 C1302 748 480 748 480 820"/>
+  <path class="arrow-blue" d="M1527 473 C1527 750 712 750 712 820"/>
+
+  <!-- Synthesis row -->
+  <rect class="output" x="92" y="1060" width="260" height="86" rx="10"/>
+  <text class="box-title" x="112" y="1086">有根据的辩论</text>
+  <text class="box-text" x="112" y="1111">从已验证席位观点生成 debates</text>
+  <text class="code" x="112" y="1133">_conduct_debates()</text>
+
+  <rect class="side" x="412" y="1060" width="270" height="86" rx="10"/>
+  <text class="box-title" x="432" y="1086">合成 harness 可选</text>
+  <text class="box-text" x="432" y="1111">接收 synthesis_task 做观测、标记、评分</text>
+  <text class="small" x="432" y="1133">release gating 留在原生 orchestrator</text>
+
+  <rect class="gate" x="742" y="1048" width="340" height="110" rx="12"/>
+  <text class="box-title" x="762" y="1074">原生发布门禁</text>
+  <text class="box-text" x="762" y="1099">blocked：无可用事实、证据无效、席位失败等</text>
+  <text class="box-text" x="762" y="1121">draft：有已验证事实，formal 条件存在缺口</text>
+  <text class="box-text" x="762" y="1143">formal：模板、证据、12 席全部通过</text>
+
+  <rect class="output" x="1142" y="1048" width="260" height="110" rx="10"/>
+  <text class="box-title" x="1162" y="1074">报告对象</text>
+  <text class="code" x="1162" y="1099">AnalysisReport</text>
+  <text class="box-text" x="1162" y="1121">report_mode / publishable</text>
+  <text class="box-text" x="1162" y="1143">score_confidence / diagnostics</text>
+
+  <rect class="output" x="1462" y="1048" width="220" height="110" rx="10"/>
+  <text class="box-title" x="1482" y="1074">输出渲染</text>
+  <text class="code" x="1482" y="1099">feishu_generator.py</text>
+  <text class="box-text" x="1482" y="1121">status card 优先</text>
+  <text class="box-text" x="1482" y="1143">reports/*.md 或 Feishu doc_url</text>
+
+  <path class="arrow" d="M1499 932 V988 H222 V1060"/>
+  <path class="arrow-soft" d="M352 1103 H412"/>
+  <path class="arrow" d="M682 1103 H742"/>
+  <path class="arrow" d="M1082 1103 H1142"/>
+  <path class="arrow" d="M1402 1103 H1462"/>
+
+  <rect class="boundary" x="722" y="1028" width="380" height="150" rx="14"/>
+  <text class="label" x="742" y="1028">硬边界：只有原生门禁决定 formal / draft / blocked</text>
+
+  <!-- Footer guardrails -->
+  <rect class="side" x="72" y="1204" width="1656" height="36" rx="10"/>
+  <text class="small" x="92" y="1227">关键约束：结构化采集优先；事实包冻结后席位只读 frozen packet；每个引用必须追溯到 verified claim_id；formal 发布需要模板最低包、证据核验、12/12 席位全部通过。</text>
+</svg>
